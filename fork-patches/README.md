@@ -1,7 +1,7 @@
 # Fork patches for OpenCode dev
 
 The fork tracks upstream `dev`. This port targets upstream commit
-`6c24ec9532` (cli `2.2.5`). The fork's branch remains `dev`.
+`e388cf49f5` (cli `2.5.1`). The fork's branch remains `dev`.
 
 | Patch                            | Decision | Reason                                                                                                                                            |
 | -------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

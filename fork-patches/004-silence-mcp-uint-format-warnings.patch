@@ -1,19 +1,19 @@
 diff --git a/packages/core/src/mcp/client.ts b/packages/core/src/mcp/client.ts
-index ebee230091..68747f8717 100644
+index e9334031ae..b6bb3f7e5c 100644
 --- a/packages/core/src/mcp/client.ts
 +++ b/packages/core/src/mcp/client.ts
-@@ -32,6 +32,7 @@ import { ConfigMCP } from "@opencode/schema/config/mcp"
- import type { Session } from "@opencode/schema/session"
+@@ -54,6 +54,7 @@ import type { Session } from "@opencode/schema/session"
  import { isRecord } from "@opencode/util/record"
+ import { codecFor } from "../tool/runtime.js"
  import { McpStdio } from "./stdio.js"
 +import { TolerantValidator } from "./validator.js"
- 
- const DEFAULT_STARTUP_TIMEOUT = 30_000
- const DEFAULT_CATALOG_TIMEOUT = 30_000
-@@ -222,6 +223,7 @@ export const connect = Effect.fnUntraced(function* (
+ import { McpTarget } from "./target.js"
+ import { EventStreamRejectedError, EventStreamTerminatedError, reopen } from "./event-stream.js"
+ import {
+@@ -444,6 +445,7 @@ export const connect = Effect.fnUntraced(function* (options: ConnectOptions) {
      const runFork = Effect.runForkWith(context)
      const runPromise = Effect.runPromiseWith(context)
-     const client = new Client(clientInfo, {
+     const client = new Client(options.clientInfo ?? { name: "opencode", version: "unknown" }, {
 +      jsonSchemaValidator: new TolerantValidator(),
        capabilities: {
          ...(elicitation ? { elicitation: { form: {}, url: {} } } : {}),
