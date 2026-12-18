@@ -1,5 +1,5 @@
 diff --git a/packages/core/src/mcp/client.ts b/packages/core/src/mcp/client.ts
-index e9334031ae..b6bb3f7e5c 100644
+index c732b0b738..9b40331753 100644
 --- a/packages/core/src/mcp/client.ts
 +++ b/packages/core/src/mcp/client.ts
 @@ -54,6 +54,7 @@ import type { Session } from "@opencode/schema/session"
