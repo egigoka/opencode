@@ -100,7 +100,7 @@ jobs:
           OPENCODE_RELEASE: "1"
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
-        run: ./packages/cli/script/build.ts
+        run: ./packages/cli/script/build.ts --skip-web-ui
 
       - name: Package release binaries
         if: steps.release.outputs.skip != 'true'
